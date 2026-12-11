@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
+import json
 import logging
 from pathlib import Path
 from typing import Any
-
-import orjson
 
 from policy_sentry.querying.actions import get_action_data
 
@@ -73,7 +72,7 @@ def get_actions_from_json_policy_file(file: str | Path) -> list[str]:
     try:
         # validation function/parser as there is a lot of json floating around
         # in this tool. [MJ]
-        data = orjson.loads(Path(file).read_bytes())
+        data = json.loads(Path(file).read_bytes())
         actions_list = get_actions_from_policy(data)
     except:  # ruff: ignore[bare-except]
         logger.debug("General Error at get_actions_from_json_policy_file.")

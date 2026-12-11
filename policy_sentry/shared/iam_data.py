@@ -4,10 +4,9 @@ from __future__ import annotations
 
 import functools
 import gc
+import json
 import logging
 from typing import Any, cast
-
-import orjson
 
 from policy_sentry.shared.constants import (
     DATASTORE_FILE_PATH,
@@ -26,7 +25,7 @@ def load_iam_definition() -> dict[str, Any]:
         # https://github.com/msgpack/msgpack-python?tab=readme-ov-file#performance-tips
         gc.disable()
 
-    data: dict[str, Any] = orjson.loads(iam_definition_path.read_bytes())
+    data: dict[str, Any] = json.loads(iam_definition_path.read_bytes())
 
     if gc_enabled:
         gc.enable()
